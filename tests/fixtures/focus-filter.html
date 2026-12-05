@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Focus filter — local DOM fixture</title>
+<h1>Focus filter — local DOM fixture</h1>
+<p><a href="?site=youtube">YouTube fixture</a> · <a href="?site=snapchat">Snapchat fixture</a></p>
+<p>This uses the browser DOM and MutationObserver, with a simulated page URL and Swift bridge.
+  It does not navigate to either service. Run it from a local HTTP server at the repo root.</p>
+<button id="mutate" disabled>Run dynamic checks</button>
+<main id="fixture"></main>
+<pre id="results" aria-live="polite"></pre>
+<script type="module">
+  const snap = new URLSearchParams(location.search).get('site') === 'snapchat';
+  const site = snap ? 'snapchat' : 'youtube';
+  const origin = snap ? 'https://www.snapchat.com' : 'https://m.youtube.com';
+  const feature = snap ? '/spotlight' : '/shorts';
+  const regular = snap ? '/chat' : '/watch?v=fixture';
+  const label = snap ? 'Spotlight' : 'Shorts';
+  const begin = snap ? '<article id="shelf" data-testid="spotlight-shelf">' : '<ytm-reel-shelf-renderer id="shelf">';
+  const end = snap ? '</article>' : '</ytm-reel-shelf-renderer>';
+  const fixture = document.querySelector('#fixture');
+  const results = document.querySelector('#results');
+  const get = id => document.getElementById(id);
+  const report = (name, pass) => { results.textContent += `${pass ? 'PASS' : 'FAIL'} ${name}\n`; };
+  const hidden = id => getComputedStyle(get(id)).display === 'none';
+  const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+  fixture.addEventListener('click', event => { if (event.target.closest('a')) event.preventDefault(); });
+  fixture.innerHTML = `
+    <nav><button id="entry">${label}</button><button>Home</button></nav>
+    ${begin}<h2>${label} shelf</h2>${end}
+    <a id="reuse" style="display: inline-block" href="${origin}${feature}/fixture">Reused feature link</a>
+    <a id="regular" href="${origin}${regular}">Regular link</a>
+    <a id="external" href="https://example.invalid${feature}/fixture">Unrelated link</a>`;
+
+  const mockWindow = new EventTarget();
+  const messages = [];
+  mockWindow.top = mockWindow;
+  mockWindow.location = { href: origin + '/' };
+  mockWindow.webkit = { messageHandlers: { focusBlockedFeature: { postMessage: value => messages.push(value) } } };
+  try {
+    const response = await fetch('../../App/Resources/focus-filter.js');
+    if (!response.ok) throw new Error(`Script request failed (${response.status})`);
+    const source = (await response.text()).replace('__FOCUS_SITE__', site);
+    new Function('window', source)(mockWindow);
+    report('Initial feature entry, shelf and link are hidden', ['entry', 'shelf', 'reuse'].every(hidden));
+    report('Regular and unrelated links stay visible', !hidden('regular') && !hidden('external'));
+    get('mutate').disabled = false;
+  } catch (error) {
+    results.textContent = `Fixture failed to start: ${error.message}`;
+  }
+  get('mutate').addEventListener('click', async () => {
+    get('mutate').disabled = true;
+    get('reuse').href = origin + regular;
+    get('entry').firstChild.data = 'Other';
+    fixture.insertAdjacentHTML('beforeend', snap ?
+      `<article id="inserted"><a href="${origin}${feature}/new">New feature</a></article>` :
+      `<ytm-rich-item-renderer id="inserted"><a href="${origin}${feature}/new">New feature</a></ytm-rich-item-renderer>`);
+    await tick();
+    report('Changing href restores the original inline display', getComputedStyle(get('reuse')).display === 'inline-block');
+    report('Changing nav text restores the button', !hidden('entry'));
+    report('Inserting a feature-only card hides the wrapper', hidden('inserted'));
+    get('inserted').querySelector('a').href = origin + regular;
+    await tick();
+    report('Reusing the card for a regular item restores it', !hidden('inserted'));
+    mockWindow.location.href = origin + feature + '/in-app';
+    mockWindow.dispatchEvent(new Event('popstate'));
+    mockWindow.dispatchEvent(new Event('hashchange'));
+    report('Feature traversal sends one null message', messages.length === 1 && messages[0] === null);
+  });
+</script>

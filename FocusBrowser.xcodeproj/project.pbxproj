@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  F00000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600;}; buildConfigurationList = F00000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = F00000000000000000000003; productRefGroup = F00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (F00000000000000000000005);};
+  F00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000021, F00000000000000000000022); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  F00000000000000000000003 = {isa = PBXGroup; children = (F00000000000000000000010,F00000000000000000000011,F00000000000000000000012,F00000000000000000000013,F00000000000000000000004); sourceTree = "<group>";};
+  F00000000000000000000004 = {isa = PBXGroup; children = (F00000000000000000000014); name = Products; sourceTree = "<group>";};
+  F00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = F00000000000000000000006; buildPhases = (F00000000000000000000007,F00000000000000000000008,F00000000000000000000009); buildRules = (); dependencies = (); name = FocusBrowser; productName = FocusBrowser; productReference = F00000000000000000000014; productType = "com.apple.product-type.application";};
+  F00000000000000000000006 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000023, F00000000000000000000024); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  F00000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (F00000000000000000000031,F00000000000000000000032,F00000000000000000000033); runOnlyForDeploymentPostprocessing = 0;};
+  F00000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  F00000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (F00000000000000000000034); runOnlyForDeploymentPostprocessing = 0;};
+  F00000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FocusBrowserApp.swift; path = App/FocusBrowserApp.swift; sourceTree = "<group>";};
+  F00000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SiteBrowser.swift; path = App/SiteBrowser.swift; sourceTree = "<group>";};
+  F00000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NavigationPolicy.swift; path = Sources/FocusPolicy/NavigationPolicy.swift; sourceTree = "<group>";};
+  F00000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "focus-filter.js"; path = "App/Resources/focus-filter.js"; sourceTree = "<group>";};
+  F00000000000000000000014 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusBrowser.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  F00000000000000000000021 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf;};};
+  F00000000000000000000022 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";};};
+  F00000000000000000000023 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Focus Browser"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.dzimplei.focusbrowser; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1;};};
+  F00000000000000000000024 = {isa = XCBuildConfiguration; name = Release; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Focus Browser"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.dzimplei.focusbrowser; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1;};};
+  F00000000000000000000031 = {isa = PBXBuildFile; fileRef = F00000000000000000000010;};
+  F00000000000000000000032 = {isa = PBXBuildFile; fileRef = F00000000000000000000011;};
+  F00000000000000000000033 = {isa = PBXBuildFile; fileRef = F00000000000000000000012;};
+  F00000000000000000000034 = {isa = PBXBuildFile; fileRef = F00000000000000000000013;};
+ };
+ rootObject = F00000000000000000000001;
+}
